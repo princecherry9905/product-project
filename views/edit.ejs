@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Product</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#111827,#1e3a8a);
+}
+
+.card{
+    width:500px;
+    backdrop-filter:blur(20px);
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.15);
+    padding:35px;
+    border-radius:25px;
+    color:white;
+    animation:zoom .7s ease;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input{
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    outline:none;
+    background:rgba(255,255,255,.1);
+    color:white;
+}
+
+.btn{
+    background:linear-gradient(135deg,#00c6ff,#0072ff);
+    color:white;
+    border:none;
+    padding:14px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:16px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+.back{
+    display:block;
+    text-align:center;
+    margin-top:15px;
+    color:white;
+    text-decoration:none;
+}
+
+@keyframes zoom{
+    from{
+        opacity:0;
+        transform:scale(.7);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>✏️ Edit Product</h1>
+
+    <form action="/update/<%= product._id %>" method="POST">
+
+        <input
+        type="text"
+        name="productName"
+        value="<%= product.productName %>"
+        required>
+
+        <input
+        type="text"
+        name="category"
+        value="<%= product.category %>"
+        required>
+
+        <input
+        type="text"
+        name="company"
+        value="<%= product.company %>"
+        required>
+
+        <input
+        type="number"
+        name="price"
+        value="<%= product.price %>"
+        required>
+
+        <input
+        type="number"
+        name="stock"
+        value="<%= product.stock %>"
+        required>
+
+        <button class="btn">Update Product</button>
+
+    </form>
+
+    <a href="/" class="back">⬅ Back To Dashboard</a>
+
+</div>
+
+</body>
+</html>
